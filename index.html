@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$BITCAT | The Bridge Cat</title>
+<meta name="description" content="$BITCAT is paired against WBTC. A 3% toll on every trade streams real Wrapped Bitcoin straight to holders — no bridge contract, no wrapped promises, just hold and get paid.">
+<meta property="og:title" content="$BITCAT | The Bridge Cat">
+<meta property="og:description" content="Paired with BTC. Paid in real WBTC. Just hold.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- ===== PRELOADER ===== -->
+<div class="preloader" id="preloader">
+  <img class="preloader__logo" src="assets/favicon.svg" alt="$BITCAT">
+  <div class="preloader__bar"><div class="preloader__bar-fill" id="preloaderFill"></div></div>
+</div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo">
+      <img class="logo-mark" src="assets/favicon.svg" alt="" aria-hidden="true">
+      <span><span class="nav__logo-cash">$</span>BITCAT</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#lore">Origins</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#how">How It Works</a>
+      <a href="#rewards">Live Rewards</a>
+      <a href="#community">Community</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="#rewards" class="btn btn--primary btn--sm">Cross The Bridge →</a>
+    </div>
+    <button class="nav__burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__sparkles" aria-hidden="true">
+      <svg class="sparkle s1" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"/></svg>
+      <svg class="sparkle s2" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"/></svg>
+      <svg class="sparkle s3" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"/></svg>
+      <svg class="sparkle s4" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"/></svg>
+      <svg class="sparkle s5" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"/></svg>
+    </div>
+
+    <div class="hero__content">
+      <p class="eyebrow">$BITCAT · PAIRED WITH BTC · PAID IN REAL WBTC</p>
+      <h1 class="hero__title">THE CAT THAT<br>BRIDGES TO <span class="outline">BITCOIN.</span></h1>
+      <div class="hero__mantra">
+        <span class="hero__mantra-line">a cat got smuggled into bitcoin's ledger, block <span class="hl">322,917</span>.</span>
+        <span class="hero__mantra-line">a decade of silence. nobody built the bridge back.</span>
+        <span class="hero__mantra-line">no wrapped promises. no bridge contract to trust.</span>
+        <span class="hero__mantra-line">just a toll on every trade, paid straight to you in <span class="hl">WBTC</span>.</span>
+      </div>
+      <div class="hero__actions">
+        <a href="#rewards" class="btn btn--primary">Cross The Bridge →</a>
+        <a href="#lore" class="btn btn--ghost">Read The Lore</a>
+      </div>
+      <div class="hero__ca" id="buy">
+        <span class="hero__ca-label">CA</span>
+        <span class="hero__ca-value" id="caValue" title="FJBaZFtrcZqx5zF4Z8kSL7SGq12ptoh6FqcrUbbhkJJi">FJBaZFtrcZqx5zF4Z8kSL7SGq12ptoh6FqcrUbbhkJJi</span>
+        <button class="copy-btn" id="copyBtn" type="button">copy</button>
+      </div>
+      <p class="hero__launchpad">live on <a href="https://www.stonkfun.xyz/token/FJBaZFtrcZqx5zF4Z8kSL7SGq12ptoh6FqcrUbbhkJJi" target="_blank" rel="noopener noreferrer">stonkfun.xyz</a>, Solana's launchpad for fair-launch degens</p>
+    </div>
+  </section>
+
+  <!-- ===== TICKER RIBBON ===== -->
+  <div class="ribbon">
+    <div class="ribbon__track">
+      <span>PAIRED WITH BTC ✦ PAID IN REAL WBTC ✦ $BITCAT ✦ NO BRIDGE CONTRACT, NO WRAPPED PROMISES ✦ JUST HOLD ✦ PAIRED WITH BTC ✦ PAID IN REAL WBTC ✦ $BITCAT ✦ NO BRIDGE CONTRACT, NO WRAPPED PROMISES ✦ JUST HOLD ✦</span>
+      <span aria-hidden="true">PAIRED WITH BTC ✦ PAID IN REAL WBTC ✦ $BITCAT ✦ NO BRIDGE CONTRACT, NO WRAPPED PROMISES ✦ JUST HOLD ✦ PAIRED WITH BTC ✦ PAID IN REAL WBTC ✦ $BITCAT ✦ NO BRIDGE CONTRACT, NO WRAPPED PROMISES ✦ JUST HOLD ✦</span>
+    </div>
+  </div>
+
+  <!-- ===== LORE / ORIGINS ===== -->
+  <section class="lore reveal" id="lore">
+    <div class="section-head">
+      <p class="eyebrow">the copium is optional, the block data is not</p>
+      <h2>It's Not Financial Advice.<br>It's Just... The Ledger.</h2>
+    </div>
+
+    <div class="proof-grid">
+      <a class="proof-card" href="https://mempool.space/block-height/322917" target="_blank" rel="noopener noreferrer">
+        <div class="proof-head"><span class="dot"></span> BLOCK 322,917 · 28/09/2014</div>
+        <p>As the story goes: over a decade ago, someone etched the <span class="hl">first cat</span> ever recorded onto Bitcoin's own blockchain — mined straight into the ledger, permanent, unremovable.</p>
+        <cite>Look up the block yourself ↗</cite>
+      </a>
+
+      <a class="proof-card" href="https://wbtc.network/" target="_blank" rel="noopener noreferrer">
+        <div class="proof-head"><span class="dot"></span> WHAT IS WBTC</div>
+        <p>Wrapped Bitcoin (WBTC) is real BTC, 1:1 backed, moving through other chains. $BITCAT doesn't wrap anything itself — it just <span class="hl">pays holders in it</span>, straight from every trade.</p>
+        <cite>How wrapped BTC actually works ↗</cite>
+      </a>
+    </div>
+
+    <p class="lore__translation">no bridge contract to trust, no custodian to rug. buy it, hold it, get paid in BTC's own wrapped form.</p>
+
+    <p class="lore__callout">The cat waited ten years in the chain. Now it's paying rent.</p>
+
+    <p class="lore__launchpad">
+      $BITCAT launched fair on <a href="https://www.stonkfun.xyz/token/FJBaZFtrcZqx5zF4Z8kSL7SGq12ptoh6FqcrUbbhkJJi" target="_blank" rel="noopener noreferrer"><strong>stonkfun.xyz</strong></a>,
+      Solana's launchpad for fair-launch degens. no presale, no VC allocation, just anons and a smart contract.
+    </p>
+  </section>
+
+  <!-- ===== TIMELINE CAROUSEL ===== -->
+  <section class="tl reveal" id="timeline">
+    <div class="section-head">
+      <p class="eyebrow">swipe the receipts →</p>
+      <h2>From A Buried Block To A Live Bridge.</h2>
+    </div>
+
+    <div class="tl__wrap">
+      <button class="tl__arrow tl__arrow--prev" id="tlPrev" aria-label="Previous">‹</button>
+      <div class="tl__track" id="tlTrack">
+        <div class="tl__card">
+          <span class="tl__year">2014</span>
+          <p class="tl__quote">Block 322,917. As the lore tells it, a cat gets mined straight into Bitcoin's ledger. nobody notices for years.</p>
+          <a class="tl__link" href="https://mempool.space/block-height/322917" target="_blank" rel="noopener noreferrer">receipt ↗</a>
+        </div>
+        <div class="tl__card">
+          <span class="tl__year">2019</span>
+          <p class="tl__quote">Wrapped Bitcoin (WBTC) goes live. real BTC, 1:1 backed, finally able to move where the action is.</p>
+          <a class="tl__link" href="https://wbtc.network/" target="_blank" rel="noopener noreferrer">receipt ↗</a>
+        </div>
+        <div class="tl__card">
+          <span class="tl__year">2021</span>
+          <p class="tl__quote">Solana's meme season explodes. fair-launch degens start asking why nothing pays you just for holding.</p>
+          <a class="tl__link" href="https://www.stonkfun.xyz/" target="_blank" rel="noopener noreferrer">receipt ↗</a>
+        </div>
+        <div class="tl__card">
+          <span class="tl__year">2026</span>
+          <p class="tl__quote">$BITCAT launches on stonkfun. every trade pays a toll, auto-converted and streamed to holders in WBTC.</p>
+          <a class="tl__link" href="https://www.stonkfun.xyz/token/FJBaZFtrcZqx5zF4Z8kSL7SGq12ptoh6FqcrUbbhkJJi" target="_blank" rel="noopener noreferrer">receipt ↗</a>
+        </div>
+        <div class="tl__card">
+          <span class="tl__year">now</span>
+          <p class="tl__quote">the bridge is live. no ten-year wait this time — payouts land onchain every time the pool clears its threshold.</p>
+          <a class="tl__link" href="#rewards">check the live rewards ↓</a>
+        </div>
+      </div>
+      <button class="tl__arrow tl__arrow--next" id="tlNext" aria-label="Next">›</button>
+    </div>
+
+    <p class="tl__note">not investment advice. definitely a cat that got there first.</p>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how reveal" id="how">
+    <div class="section-head">
+      <p class="eyebrow">the mechanic, no jargon</p>
+      <h2>Three Steps. No Bridge To Trust.</h2>
+    </div>
+    <div class="how__grid">
+      <div class="how__card">
+        <span class="how__num">01</span>
+        <h3>You Hold $BITCAT</h3>
+        <p>Buy on stonkfun, hold at least $20 worth in your wallet. That's the only qualifier — no staking, no lockups.</p>
+      </div>
+      <div class="how__card">
+        <span class="how__num">02</span>
+        <h3>Every Trade Pays A Toll</h3>
+        <p>A 3% tax on trades gets auto-converted into WBTC and pooled for holders — clock-tracked onchain, not a promise.</p>
+      </div>
+      <div class="how__card">
+        <span class="how__num">03</span>
+        <h3>The Pool Pays Out</h3>
+        <p>Once the pool clears its threshold, WBTC streams directly to every qualifying wallet. Check the live counter below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOKEN ===== -->
+  <section class="token reveal" id="token">
+    <div class="section-head">
+      <p class="eyebrow">tokenomics (the kind that pays BTC)</p>
+      <h2>$BITCAT Pays You To Hold It.</h2>
+    </div>
+
+    <div class="token__grid">
+      <div class="token__stat">
+        <span class="token__number">3%</span>
+        <p>of every trade routes straight to holders — paid out in real <strong>WBTC</strong>, not imaginary rebase points. hold the cat, get the coin.</p>
+      </div>
+
+      <ul class="token__list">
+        <li><span>◆</span> fair launch: no presale, no team unlock surprises</li>
+        <li><span>◆</span> 3% transfer tax auto-converted to WBTC for holders</li>
+        <li><span>◆</span> hold $20+ in $BITCAT to qualify for payouts</li>
+        <li><span>◆</span> rewards pool releases once it clears its threshold</li>
+        <li><span>◆</span> priced in vibes, settled in Bitcoin's own wrapped form</li>
+      </ul>
+    </div>
+    <p class="token__note">*a small operating fee funds the automated payout engine that runs the WBTC distributions. exact figures live on the chain, tracked in real time below. DYOR, frens.</p>
+  </section>
+
+  <!-- ===== LIVE REWARDS ===== -->
+  <section class="rewards reveal" id="rewards">
+    <div class="section-head">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> not a promise, a receipt</p>
+      <h2>Live WBTC Rewards, Straight From The Chain</h2>
+    </div>
+
+    <div class="rewards__card" id="rewardsCard" data-state="loading">
+      <div class="rewards__grid">
+        <div class="rewards__stat">
+          <span class="rewards__label">Total Paid To Holders</span>
+          <span class="rewards__value" id="rwDistributedUsd">...</span>
+          <span class="rewards__sub" id="rwDistributedTokens"></span>
+        </div>
+        <div class="rewards__stat">
+          <span class="rewards__label">Next Batch, Accumulating</span>
+          <span class="rewards__value" id="rwPendingUsd">...</span>
+          <div class="rewards__bar"><div class="rewards__bar-fill" id="rwBarFill"></div></div>
+          <span class="rewards__sub" id="rwBarLabel"></span>
+        </div>
+        <div class="rewards__stat rewards__stat--sm">
+          <span class="rewards__label">Payouts Sent</span>
+          <span class="rewards__value rewards__value--sm" id="rwPayoutCount">...</span>
+        </div>
+        <div class="rewards__stat rewards__stat--sm">
+          <span class="rewards__label">Holders Earning</span>
+          <span class="rewards__value rewards__value--sm" id="rwHolderCount">...</span>
+        </div>
+      </div>
+      <p class="rewards__footnote">last payout <span id="rwLastPayout">...</span> · min hold $20 to qualify · live from <a href="https://www.stonkfun.xyz/token/FJBaZFtrcZqx5zF4Z8kSL7SGq12ptoh6FqcrUbbhkJJi" target="_blank" rel="noopener noreferrer">stonkfun.xyz</a>, refreshes every 30s</p>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP ===== -->
+  <section class="roadmap reveal" id="roadmap">
+    <div class="section-head">
+      <p class="eyebrow">the roadmEap</p>
+      <h2>From "gm" To A Live Toll Booth</h2>
+    </div>
+
+    <div class="phases">
+      <div class="phase">
+        <span class="phase__num">00</span>
+        <h3>gm</h3>
+        <p>the cat wakes up. memes drop, ticker goes viral, everyone thinks it's just another bridge meme. it's not — the contract's already paying.</p>
+      </div>
+      <div class="phase">
+        <span class="phase__num">01</span>
+        <h3>Ape Season</h3>
+        <p>fair launch, LP locked, first holders start stacking WBTC rewards just for holding and vibing.</p>
+      </div>
+      <div class="phase">
+        <span class="phase__num">02</span>
+        <h3>First Toll Clears</h3>
+        <p>the pool crosses its threshold, first WBTC payout hits wallets, screenshots flood the timeline.</p>
+      </div>
+      <div class="phase">
+        <span class="phase__num">03</span>
+        <h3>The Bridge Widens</h3>
+        <p>holder base grows, more volume routes back through the toll, faster batches, bigger pool.</p>
+      </div>
+      <div class="phase">
+        <span class="phase__num">04</span>
+        <h3>Numbers Up, Sats Up</h3>
+        <p>nothing left to do but stack $BITCAT and let the toll engine do the rest. wagmi, literally by design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMMUNITY ===== -->
+  <section class="community reveal" id="community">
+    <div class="community__card">
+      <h2>Join The Toll Booth</h2>
+      <p class="community__live">🐾 <strong id="liveHolderCount">...</strong> holders already earning WBTC</p>
+      <p class="community__desc">
+        No suits. No 40-page roadmEap PDF nobody reads. Just anons who found a decade-old block and decided
+        to build the bridge nobody else did. Bring your good vibes, your worst puns, and your unwavering
+        belief that holding should pay in Bitcoin.
+      </p>
+      <div class="community__actions">
+        <a href="https://www.stonkfun.xyz/token/FJBaZFtrcZqx5zF4Z8kSL7SGq12ptoh6FqcrUbbhkJJi" target="_blank" rel="noopener noreferrer" class="btn btn--primary">$BITCAT on Stonkfun</a>
+        <a href="#" class="btn btn--outline-light">X / Twitter</a>
+        <a href="#" class="btn btn--outline-light">Telegram</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="nav__logo footer__logo">
+        <img class="logo-mark" src="assets/favicon.svg" alt="" aria-hidden="true">
+        <span>$BITCAT</span>
+      </a>
+      <p class="footer__tag">The Bridge Cat. Paid in WBTC.</p>
+    </div>
+    <nav class="footer__links">
+      <a href="#lore">Origins</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#how">How It Works</a>
+      <a href="#rewards">Live Rewards</a>
+      <a href="#community">Community</a>
+    </nav>
+  </div>
+  <p class="footer__disclaimer">
+    $BITCAT is a meme token. The 3% trade tax is a token feature that auto-converts to WBTC for holders, not a
+    guaranteed income. DYOR, only ape what you can afford to lose. Definitely not investment advice, definitely
+    a good time.
+    <br><br>
+    $BITCAT is an independent project, not affiliated with, endorsed by, or connected to any other cat-themed
+    Bitcoin token, brand, or website. The Bitcoin block-322,917 story is retold as community lore, verifiable
+    independently on any public block explorer — it is not a claim of ownership over that block or its contents.
+  </p>
+</footer>
+
+<a href="#rewards" class="sticky-cta" id="stickyCta">Cross The Bridge →</a>
+
+<script src="script.js"></script>
+</body>
+</html>
