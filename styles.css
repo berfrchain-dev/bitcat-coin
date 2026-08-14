@@ -67,30 +67,6 @@ body {
 
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-body.is-loading { overflow: hidden; }
-
-/* ---------- Preloader ---------- */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  background: var(--ink-950);
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-.preloader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-.preloader__logo { width: 56px; height: 56px; animation: preloaderPulse 1.6s ease-in-out infinite; }
-@keyframes preloaderPulse {
-  0%, 100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 6px rgba(53,229,243,0.5)); }
-  50% { transform: scale(1.08); opacity: 0.75; filter: drop-shadow(0 0 16px rgba(53,229,243,0.9)); }
-}
-.preloader__bar { width: 180px; height: 3px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.1); overflow: hidden; }
-.preloader__bar-fill { height: 100%; width: 0%; background: var(--cyan-400); border-radius: var(--radius-pill); transition: width 2.6s linear; box-shadow: 0 0 8px var(--cyan-400); }
-@media (prefers-reduced-motion: reduce) { .preloader__logo { animation: none; } }
 
 /* ---------- Immersive Intro (three.js block-mining opening) ---------- */
 .intro-overlay {

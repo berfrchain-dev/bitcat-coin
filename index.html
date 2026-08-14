@@ -15,17 +15,11 @@
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.intro-overlay{display:none}</style></noscript>
 </head>
-<body class="is-loading">
+<body>
 
 <!-- ===== BACKGROUND FX (matrix rain + scanlines, fixed behind all content) ===== -->
 <canvas id="matrixRain" class="matrix-rain" aria-hidden="true"></canvas>
 <div class="crt-overlay" aria-hidden="true"></div>
-
-<!-- ===== PRELOADER ===== -->
-<div class="preloader" id="preloader">
-  <img class="preloader__logo" src="assets/favicon.svg" alt="$BITCAT">
-  <div class="preloader__bar"><div class="preloader__bar-fill" id="preloaderFill"></div></div>
-</div>
 
 <!-- ===== IMMERSIVE INTRO (block-mining opening, plays once per session) ===== -->
 <div class="intro-overlay" id="introOverlay">
