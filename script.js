@@ -1,58 +1,71 @@
-function typewriteLine(lineEl, speed, onDone) {
-  const segments = Array.from(lineEl.childNodes).map((node) => ({
-    text: node.textContent,
-    hl: node.nodeType === 1 && node.classList.contains('hl'),
-  }));
-  lineEl.textContent = '';
-  lineEl.classList.add('is-typing');
+(function matrixRain() {
+  const canvas = document.getElementById('matrixRain');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const chars = '01₿$ABCDEFGHIJKLMNOPQRSTUVWXYZ!<>/\\+-*'.split('');
+  const fontSize = 16;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let segIndex = 0;
-  let charIndex = 0;
-  let hlSpan = null;
+  let columns = 0;
+  let drops = [];
 
-  function step() {
-    if (segIndex >= segments.length) {
-      lineEl.classList.remove('is-typing');
-      if (onDone) onDone();
-      return;
-    }
-    const seg = segments[segIndex];
-    if (charIndex === 0 && seg.hl) {
-      hlSpan = document.createElement('span');
-      hlSpan.className = 'hl';
-      lineEl.appendChild(hlSpan);
-    }
-    const char = seg.text[charIndex];
-    if (seg.hl) {
-      hlSpan.textContent += char;
-    } else {
-      lineEl.appendChild(document.createTextNode(char));
-    }
-    charIndex++;
-    if (charIndex >= seg.text.length) {
-      segIndex++;
-      charIndex = 0;
-      hlSpan = null;
-    }
-    setTimeout(step, speed);
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = Math.floor(canvas.width / fontSize);
+    drops = new Array(columns).fill(0).map(() => Math.random() * -100);
   }
-  step();
-}
+  resize();
+  window.addEventListener('resize', resize);
 
-function typewriteMantra() {
-  const lines = document.querySelectorAll('.hero__mantra-line');
-  if (!lines.length) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let i = 0;
-  function next() {
-    if (i >= lines.length) return;
-    typewriteLine(lines[i], 22, () => {
-      i++;
-      setTimeout(next, 260);
-    });
+  function drawFrame() {
+    ctx.fillStyle = 'rgba(10, 10, 10, 0.13)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = `${fontSize}px "Space Mono", monospace`;
+
+    for (let i = 0; i < columns; i++) {
+      if (i % 2 === 0 && Math.random() > 0.5) continue; // thin out density
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      const x = i * fontSize;
+      const y = drops[i] * fontSize;
+
+      ctx.fillStyle = 'rgba(53, 229, 243, 0.7)';
+      ctx.fillText(char, x, y);
+
+      if (y > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      } else {
+        drops[i]++;
+      }
+    }
   }
-  next();
-}
+
+  if (prefersReduced) {
+    ctx.fillStyle = 'rgba(10, 10, 10, 1)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = `${fontSize}px "Space Mono", monospace`;
+    ctx.fillStyle = 'rgba(53, 229, 243, 0.35)';
+    for (let i = 0; i < columns; i++) {
+      if (Math.random() > 0.7) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(char, i * fontSize, Math.random() * canvas.height);
+      }
+    }
+    return;
+  }
+
+  let lastFrame = 0;
+  function loop(ts) {
+    if (!document.hidden) {
+      if (ts - lastFrame > 55) {
+        drawFrame();
+        lastFrame = ts;
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
 
 const preloader = document.getElementById('preloader');
 const preloaderFill = document.getElementById('preloaderFill');
@@ -65,11 +78,9 @@ if (preloader && preloaderFill) {
   setTimeout(() => {
     preloader.classList.add('is-hidden');
     document.body.classList.remove('is-loading');
-    typewriteMantra();
   }, 1600);
 } else {
   document.body.classList.remove('is-loading');
-  typewriteMantra();
 }
 
 const burger = document.getElementById('navBurger');
