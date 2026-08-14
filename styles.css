@@ -183,7 +183,7 @@ h1, h2, h3 {
   background:
     radial-gradient(60% 60% at 82% 18%, rgba(0,196,238,0.22) 0%, transparent 60%),
     radial-gradient(50% 50% at 10% 90%, rgba(30,135,157,0.24) 0%, transparent 60%),
-    rgba(10,10,10,0.55);
+    var(--ink-950);
   color: var(--white);
   padding: 90px clamp(24px, 8vw, 80px) 70px;
   display: flex;
@@ -224,12 +224,6 @@ h1, h2, h3 {
 .hero__launchpad a:hover { color: var(--white); }
 .copy-btn { background: var(--cyan-400); color: var(--ink-950); border: none; border-radius: var(--radius-pill); padding: 8px 16px; font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; font-weight: 700; }
 .copy-btn:hover { background: var(--cyan-300); }
-
-/* ---------- Ticker Ribbon ---------- */
-.ribbon { background: repeating-linear-gradient(-45deg, var(--panel-700) 0px, var(--panel-700) 36px, var(--ink-950) 36px, var(--ink-950) 72px); overflow: hidden; border-top: var(--border-thick) solid var(--ink-950); border-bottom: var(--border-thick) solid var(--ink-950); }
-.ribbon__track { display: flex; width: max-content; animation: scroll 28s linear infinite; padding: 13px 0; }
-.ribbon__track span { font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; padding-right: 8px; }
-@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ---------- Lore / Proof ---------- */
 .lore { padding: 100px 24px; max-width: 1020px; margin: 0 auto; }
