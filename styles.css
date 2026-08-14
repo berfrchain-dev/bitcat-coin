@@ -92,6 +92,53 @@ body.is-loading { overflow: hidden; }
 .preloader__bar-fill { height: 100%; width: 0%; background: var(--cyan-400); border-radius: var(--radius-pill); transition: width 2.6s linear; box-shadow: 0 0 8px var(--cyan-400); }
 @media (prefers-reduced-motion: reduce) { .preloader__logo { animation: none; } }
 
+/* ---------- Immersive Intro (three.js block-mining opening) ---------- */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: var(--ink-950);
+  overflow: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+  /* hard fallback: force-hide even if the intro script never runs */
+  animation: introHardFallback 0s linear 6s forwards;
+}
+.intro-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes introHardFallback { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+#introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan-400);
+  text-shadow: 0 0 14px rgba(53,229,243,0.65);
+  animation: introCaptionPulse 1.4s ease-in-out infinite;
+  white-space: nowrap;
+}
+@keyframes introCaptionPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+.intro-skip {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 2;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--slate-300);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.intro-skip:hover { border-color: var(--cyan-400); color: var(--cyan-400); }
+@media (prefers-reduced-motion: reduce) { .intro-overlay { display: none; } }
+
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 700;

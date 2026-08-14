@@ -78,9 +78,13 @@ if (preloader && preloaderFill) {
   setTimeout(() => {
     preloader.classList.add('is-hidden');
     document.body.classList.remove('is-loading');
+    window.__bitcatPreloaded = true;
+    document.dispatchEvent(new CustomEvent('bitcat:preloaded'));
   }, 1600);
 } else {
   document.body.classList.remove('is-loading');
+  window.__bitcatPreloaded = true;
+  document.dispatchEvent(new CustomEvent('bitcat:preloaded'));
 }
 
 const burger = document.getElementById('navBurger');
