@@ -14,14 +14,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.intro-overlay{display:none}</style></noscript>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
 </head>
 <body class="is-loading">
 
@@ -41,7 +33,8 @@
   <p class="intro-caption" id="introCaption">MINING BLOCK 322,917</p>
   <button class="intro-skip" id="introSkip" type="button">Skip intro →</button>
 </div>
-<script type="module" src="intro.js"></script>
+<script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script defer src="intro.js"></script>
 
 <!-- ===== NAV ===== -->
 <header class="nav">

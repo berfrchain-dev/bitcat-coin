@@ -1,8 +1,3 @@
-import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-
 const overlay = document.getElementById('introOverlay');
 const canvas = document.getElementById('introCanvas');
 const caption = document.getElementById('introCaption');
@@ -14,6 +9,7 @@ function hideOverlay() {
 
 function shouldPlay() {
   if (!overlay || !canvas) return false;
+  if (typeof THREE === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (sessionStorage.getItem('bitcatIntroSeen')) return false;
   try {
@@ -59,12 +55,14 @@ function runIntro() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
 
-  scene.add(new THREE.AmbientLight(0x224455, 1.2));
-  const key = new THREE.PointLight(CYAN, 3, 20);
+  scene.add(new THREE.AmbientLight(0x1a2a30, 0.8));
+  const key = new THREE.PointLight(CYAN, 2.2, 20);
   key.position.set(3, 3, 4);
   scene.add(key);
-  const rim = new THREE.PointLight(CYAN_DEEP, 2, 20);
+  const rim = new THREE.PointLight(CYAN_DEEP, 1.6, 20);
   rim.position.set(-3, -2, -3);
   scene.add(rim);
 
@@ -90,8 +88,8 @@ function runIntro() {
     return new THREE.CanvasTexture(c);
   }
 
-  const blockMat = new THREE.MeshStandardMaterial({ color: 0x0d1718, emissive: 0x0f3a42, emissiveIntensity: 0.6, roughness: 0.45, metalness: 0.3 });
-  const faceMat = new THREE.MeshStandardMaterial({ map: makeFaceTexture(), emissive: 0x1e879d, emissiveIntensity: 0.5, roughness: 0.35, metalness: 0.2 });
+  const blockMat = new THREE.MeshStandardMaterial({ color: 0x0d1718, emissive: 0x145a66, emissiveIntensity: 0.65, roughness: 0.45, metalness: 0.3 });
+  const faceMat = new THREE.MeshStandardMaterial({ map: makeFaceTexture(), emissive: 0x0d1718, emissiveIntensity: 0.15, roughness: 0.35, metalness: 0.2 });
   const block = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [blockMat, blockMat, blockMat, blockMat, faceMat, faceMat]);
   block.position.y = 0.4;
   scene.add(block);
@@ -121,7 +119,7 @@ function runIntro() {
   const fragments = [];
   for (let i = 0; i < FRAG_COUNT; i++) {
     const size = 0.12 + Math.random() * 0.22;
-    const mat = new THREE.MeshStandardMaterial({ color: 0x0d1718, emissive: CYAN, emissiveIntensity: 0.8, roughness: 0.3, metalness: 0.4, transparent: true, opacity: 1 });
+    const mat = new THREE.MeshStandardMaterial({ color: 0x0d1718, emissive: CYAN, emissiveIntensity: 0.9, roughness: 0.3, metalness: 0.4, transparent: true, opacity: 1 });
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), mat);
     const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
     const spin = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(4);
@@ -130,21 +128,12 @@ function runIntro() {
   }
   scene.add(fragGroup);
 
-  const useBloom = width > 640;
-  let composer = null;
-  if (useBloom) {
-    composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), 0.9, 0.5, 0.72));
-  }
-
   function onResize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-    if (composer) composer.setSize(w, h);
   }
   window.addEventListener('resize', onResize);
 
@@ -217,8 +206,7 @@ function runIntro() {
       return;
     }
 
-    if (composer) composer.render();
-    else renderer.render(scene, camera);
+    renderer.render(scene, camera);
   }
   tick();
 }
