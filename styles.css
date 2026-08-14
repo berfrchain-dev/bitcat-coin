@@ -242,6 +242,19 @@ h1, h2, h3 {
 .proof-card cite { display: block; margin-top: 16px; font-family: var(--font-mono); font-size: 0.78rem; font-style: normal; color: var(--slate-400); }
 .hl { background: var(--cyan-400); color: var(--ink-950); padding: 0 6px; border-radius: 4px; }
 
+.seal-glyph {
+  display: block;
+  max-width: 420px;
+  margin: 44px auto 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--cyan-400);
+  text-shadow: 0 0 10px rgba(53,229,243,0.4);
+  white-space: pre;
+  overflow-x: auto;
+}
 .lore__translation { max-width: 500px; margin: 40px auto 0; text-align: center; font-family: var(--font-mono); font-size: 0.92rem; color: var(--slate-300); }
 .lore__callout { text-align: center; font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; margin-top: 40px; color: var(--cyan-400); }
 .lore__launchpad { text-align: center; font-family: var(--font-mono); font-size: 0.82rem; color: var(--slate-400); margin-top: 18px; }
@@ -263,6 +276,14 @@ h1, h2, h3 {
 .tl__arrow:hover, .mg__arrow:hover { background: var(--cyan-400); border-color: var(--cyan-400); color: var(--ink-950); transform: scale(1.06); }
 .tl__note { text-align: center; margin-top: 12px; padding: 0 24px; font-family: var(--font-mono); font-size: 0.76rem; color: rgba(255,255,255,0.4); }
 @media (max-width: 640px) { .tl__arrow, .mg__arrow { display: none; } .tl__card { width: 230px; } }
+
+/* ---------- The Nine Laws ---------- */
+.laws { background: rgba(13,23,24,0.8); padding: 90px 24px; }
+.laws__list { max-width: 640px; margin: 0 auto; list-style: none; counter-reset: law; display: flex; flex-direction: column; gap: 16px; }
+.laws__list li { counter-increment: law; font-family: var(--font-mono); font-size: 1rem; color: var(--off-white); padding-left: 4.2em; position: relative; }
+.laws__list li::before { content: counter(law, upper-roman) "."; position: absolute; left: 0; width: 3.6em; text-align: right; color: var(--cyan-400); font-weight: 700; }
+.laws__ix { color: var(--slate-400); letter-spacing: 0.08em; }
+.laws__note { text-align: center; margin-top: 32px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--slate-400); }
 
 /* ---------- How It Works ---------- */
 .how { background: rgba(10,10,10,0.45); padding: 100px 24px; }
@@ -325,6 +346,14 @@ h1, h2, h3 {
 @media (max-width: 900px) { .phases { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .phases { grid-template-columns: 1fr; } }
 
+/* ---------- FAQ ---------- */
+.faq { background: rgba(10,10,10,0.45); padding: 100px 24px; }
+.faq__grid { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+.faq__item { border-bottom: 1px dashed rgba(255,255,255,0.15); padding-bottom: 20px; }
+.faq__q { font-family: var(--font-mono); font-size: 0.92rem; color: var(--cyan-400); margin-bottom: 8px; font-weight: 700; }
+.faq__a { font-size: 0.96rem; color: var(--slate-300); }
+@media (max-width: 700px) { .faq__grid { grid-template-columns: 1fr; } }
+
 /* ---------- Community ---------- */
 .community { padding: 100px 24px; background: rgba(10,10,10,0.45); }
 .community__card { max-width: 900px; margin: 0 auto; background: linear-gradient(160deg, var(--panel-700) 0%, var(--ink-900) 100%); color: var(--white); border-radius: var(--radius-lg); padding: 60px 46px; text-align: center; border: 1px solid rgba(53,229,243,0.25); animation: ambientGlow 4s ease-in-out infinite; animation-delay: 2s; }
@@ -342,6 +371,7 @@ h1, h2, h3 {
 .footer__links { display: flex; gap: 22px; font-family: var(--font-mono); font-size: 0.82rem; }
 .footer__links a { opacity: 0.7; color: var(--slate-300); }
 .footer__links a:hover { opacity: 1; color: var(--cyan-400); }
+.footer__glyph { max-width: 1100px; margin: 26px auto 0; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.3; color: var(--cyan-400); opacity: 0.6; white-space: pre; }
 .footer__disclaimer { max-width: 1100px; margin: 22px auto 0; font-family: var(--font-mono); font-size: 0.73rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
 
 /* ---------- Scroll Reveal ---------- */
