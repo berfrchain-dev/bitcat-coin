@@ -11,6 +11,9 @@ function shouldPlay() {
   if (!overlay || !canvas) return false;
   if (typeof THREE === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  if (location.search.includes('replayIntro') || location.hash.includes('replayIntro')) {
+    sessionStorage.removeItem('bitcatIntroSeen');
+  }
   if (sessionStorage.getItem('bitcatIntroSeen')) return false;
   try {
     const test = document.createElement('canvas');
