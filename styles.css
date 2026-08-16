@@ -705,9 +705,6 @@ h1, h2, h3 {
 .footer__inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 30px; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.12); }
 .footer__brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .footer__tag { font-family: var(--font-mono); font-size: 0.82rem; color: var(--cyan-400); }
-.footer__links { display: flex; gap: 22px; font-family: var(--font-mono); font-size: 0.82rem; }
-.footer__links a { opacity: 0.7; color: var(--slate-300); }
-.footer__links a:hover { opacity: 1; color: var(--cyan-400); }
 /* Desktop-only: the 3-cat art is fixed-width monospace and too wide to
    reflow, so it breaks the footer layout on narrow/mobile viewports. */
 @media (max-width: 900px) {
