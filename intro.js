@@ -2,6 +2,12 @@ const overlay = document.getElementById('introOverlay');
 const canvas = document.getElementById('introCanvas');
 const caption = document.getElementById('introCaption');
 const skipBtn = document.getElementById('introSkip');
+// Mobile has no skip path — ENTER on the cat gate is the only way through.
+// Removed outright (not just CSS-hidden) so it can never end up visible,
+// focusable, or tappable on mobile under any circumstance.
+if (skipBtn && window.matchMedia('(max-width: 900px)').matches) {
+  skipBtn.remove();
+}
 
 function hideOverlay() {
   if (overlay) overlay.classList.add('is-hidden');
@@ -431,7 +437,7 @@ function runIntro() {
       });
     }, 800);
   }
-  if (skipBtn) skipBtn.addEventListener('click', finish, { once: true });
+  if (skipBtn && skipBtn.isConnected) skipBtn.addEventListener('click', finish, { once: true });
   if (introEnter) introEnter.addEventListener('click', finish, { once: true });
 
   function tick() {
