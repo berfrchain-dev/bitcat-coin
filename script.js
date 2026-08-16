@@ -79,35 +79,23 @@ if (burger && nav) {
   );
 }
 
-const copyBtn = document.getElementById('copyBtn');
-const caValue = document.getElementById('caValue');
-if (copyBtn && caValue) {
-  copyBtn.addEventListener('click', async () => {
+function wireCopyButton(btnId, valueId) {
+  const btn = document.getElementById(btnId);
+  const value = document.getElementById(valueId);
+  if (!btn || !value) return;
+  btn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(caValue.textContent.trim());
-      const original = copyBtn.textContent;
-      copyBtn.textContent = 'copied!';
-      setTimeout(() => (copyBtn.textContent = original), 1500);
+      await navigator.clipboard.writeText(value.textContent.trim());
+      const original = btn.textContent;
+      btn.textContent = 'copied!';
+      setTimeout(() => (btn.textContent = original), 1500);
     } catch (err) {
-      copyBtn.textContent = 'oops';
+      btn.textContent = 'oops';
     }
   });
 }
-
-function wireCarousel(trackId, prevId, nextId) {
-  const track = document.getElementById(trackId);
-  const prevBtn = document.getElementById(prevId);
-  const nextBtn = document.getElementById(nextId);
-  if (!track || !prevBtn || !nextBtn) return;
-  const scrollByCard = (dir) => {
-    const card = track.firstElementChild;
-    const step = card ? card.offsetWidth + 20 : 300;
-    track.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
-  prevBtn.addEventListener('click', () => scrollByCard(-1));
-  nextBtn.addEventListener('click', () => scrollByCard(1));
-}
-wireCarousel('tlTrack', 'tlPrev', 'tlNext');
+wireCopyButton('copyBtn', 'caValue');
+wireCopyButton('txCopyBtn', 'txValue');
 
 const rewardsCard = document.getElementById('rewardsCard');
 const liveHolderCount = document.getElementById('liveHolderCount');
@@ -183,6 +171,185 @@ if (stickyCta) {
   window.addEventListener('scroll', toggleSticky, { passive: true });
   toggleSticky();
 }
+
+(function catTypist() {
+  const layer = document.getElementById('catTypist');
+  if (!layer) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const NUM_WORKERS = 3; // hard cap: at most 3 cats spawned on screen at once
+  const CAT_GAP = 260; // min px gap kept between two cats so they read as spread out, never clustered
+  const CONTENT_PAD = 26; // min px clearance kept from any real text/content element, not just non-overlap
+  // Any real text element, image/video, or card-like container ("card" appears
+  // in every card class on the site: proof-card, how__card, rewards__card,
+  // gallery__card, community__card) — ambient cats must clear the whole card,
+  // not just the text lines inside it, so they never land on card backgrounds
+  // or on images like the community section's banner artwork.
+  const TEXT_SELECTOR = 'p, h1, h2, h3, h4, span, a, li, pre, cite, figcaption, button, strong, em, label, blockquote, img, video, [class*="card"]';
+  const NAV_GUARD = 76; // px from top always reserved for the sticky nav bar
+
+  const activeIndices = new Set();
+  let cats = null;
+  let textEls = null; // cached list of every element that can render real content on the page
+  let safeSections = null; // cached list of content sections cats are allowed inside (hero excluded)
+
+  const files = Array.from({ length: 14 }, (_, i) => `assets/ascii/cat${i + 1}.txt`);
+
+  Promise.all([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    Promise.all(files.map((f) => fetch(f).then((r) => (r.ok ? r.text() : '')).catch(() => ''))),
+  ]).then(([, texts]) => {
+    cats = texts
+      .map((t, i) => ({ text: t.replace(/\s+$/, ''), index: i }))
+      .filter((c) => c.text)
+      .map((c) => Object.assign(c, measure(c.text)));
+    if (!cats.length) return;
+    const workers = Math.min(NUM_WORKERS, cats.length);
+    for (let w = 0; w < workers; w++) {
+      setTimeout(() => workerLoop(), w * 900 + Math.random() * 600);
+    }
+  });
+
+  // Renders text off-screen with the exact slot styling to get its real pixel footprint.
+  function measure(text) {
+    const probe = document.createElement('pre');
+    probe.className = 'cat-slot is-visible';
+    probe.style.position = 'fixed';
+    probe.style.left = '-9999px';
+    probe.style.top = '0';
+    probe.style.visibility = 'hidden';
+    probe.textContent = text;
+    document.body.appendChild(probe);
+    const rect = probe.getBoundingClientRect();
+    document.body.removeChild(probe);
+    return { width: Math.ceil(rect.width), height: Math.ceil(rect.height) };
+  }
+
+  function pickCat() {
+    const available = cats.filter((c) => !activeIndices.has(c.index));
+    if (!available.length) return null;
+    return available[Math.floor(Math.random() * available.length)];
+  }
+
+  function rectsOverlap(x, y, w, h, r, pad) {
+    return !(x + w + pad < r.left || r.right + pad < x || y + h + pad < r.top || r.bottom + pad < y);
+  }
+
+  function isInBounds(x, y, w, h) {
+    return x >= 4 && y >= NAV_GUARD && x + w <= window.innerWidth - 4 && y + h <= window.innerHeight - 16;
+  }
+
+  // Exact rectangle-vs-rectangle test against every real content element currently
+  // in view — corner/point sampling used to leave gaps a cat could slip through.
+  function collidesWithContent(x, y, w, h) {
+    if (!textEls) textEls = Array.from(document.querySelectorAll(TEXT_SELECTOR)).filter((el) => !el.closest('.cat-typist'));
+    for (let i = 0; i < textEls.length; i++) {
+      const r = textEls[i].getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (r.bottom < 0 || r.top > window.innerHeight) continue; // not currently in view
+      if (rectsOverlap(x, y, w, h, r, CONTENT_PAD)) return true;
+    }
+    return false;
+  }
+
+  // Never let a new cat spawn on top of (or touching) one that's already typing/showing.
+  function collidesWithActiveCat(x, y, w, h) {
+    const others = layer.querySelectorAll('.cat-slot');
+    for (const el of others) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (rectsOverlap(x, y, w, h, r, CAT_GAP)) return true;
+    }
+    return false;
+  }
+
+  // Cats may only spawn fully inside a single non-hero page section — this
+  // rules out the hero entirely and rules out ever straddling the seam
+  // between two sections (each has its own background tone; landing across
+  // one reads as a visible glitch on both mobile and desktop).
+  function getSafeSections() {
+    if (!safeSections) {
+      safeSections = Array.from(document.querySelectorAll('main > section')).filter((s) => !s.classList.contains('hero'));
+    }
+    return safeSections;
+  }
+
+  function isWithinOneSafeSection(y, h) {
+    const sections = getSafeSections();
+    for (let i = 0; i < sections.length; i++) {
+      const r = sections[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      if (y >= r.top && y + h <= r.bottom) return true;
+    }
+    return false;
+  }
+
+  // Candidates are sampled across the *entire* visible page, not just the side
+  // gutters, so cats can land in any real empty gap — between sections, inside
+  // wide cards, anywhere — instead of always clustering along the two edges.
+  function findSpot(cat) {
+    const maxX = Math.max(4, window.innerWidth - 4 - cat.width);
+    const maxY = Math.max(NAV_GUARD, window.innerHeight - 16 - cat.height);
+    for (let attempt = 0; attempt < 70; attempt++) {
+      const x = 4 + Math.random() * (maxX - 4);
+      const y = NAV_GUARD + Math.random() * (maxY - NAV_GUARD);
+      if (!isInBounds(x, y, cat.width, cat.height)) continue;
+      if (!isWithinOneSafeSection(y, cat.height)) continue;
+      if (collidesWithContent(x, y, cat.width, cat.height)) continue;
+      if (collidesWithActiveCat(x, y, cat.width, cat.height)) continue;
+      return { left: x + window.scrollX, top: y + window.scrollY };
+    }
+    return null;
+  }
+
+  function typeText(el, text, onDone) {
+    el.textContent = '';
+    el.classList.add('is-visible');
+    const chars = Array.from(text);
+    let i = 0;
+    function step() {
+      if (i < chars.length) {
+        el.textContent += chars[i];
+        i++;
+        setTimeout(step, 10 + Math.random() * 8);
+      } else {
+        onDone();
+      }
+    }
+    step();
+  }
+
+  function workerLoop() {
+    function cycle() {
+      const cat = pickCat();
+      if (!cat) { setTimeout(cycle, 1500); return; }
+      const spot = findSpot(cat);
+      if (!spot) { setTimeout(cycle, 2200 + Math.random() * 1600); return; }
+
+      activeIndices.add(cat.index);
+      const el = document.createElement('pre');
+      el.className = 'cat-slot';
+      el.style.left = `${spot.left}px`;
+      el.style.top = `${spot.top}px`;
+      layer.appendChild(el);
+
+      typeText(el, cat.text, () => {
+        setTimeout(() => {
+          el.classList.add('is-blink');
+          setTimeout(() => {
+            el.classList.remove('is-visible', 'is-blink');
+            setTimeout(() => {
+              layer.removeChild(el);
+              activeIndices.delete(cat.index);
+              setTimeout(cycle, 3500 + Math.random() * 4500);
+            }, 500);
+          }, 750);
+        }, 500);
+      });
+    }
+    cycle();
+  }
+})();
 
 const revealEls = document.querySelectorAll('.reveal');
 if (revealEls.length) {
