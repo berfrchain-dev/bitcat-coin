@@ -757,6 +757,7 @@ h1, h2, h3 {
   .hero__ca { display: flex; width: fit-content; max-width: 100%; margin: 28px auto 0; justify-content: center; }
   .hero__ca-value { max-width: 130px; }
   .hero__mantra { display: none; }
+  .community__desc--eleven-years { display: none; }
   .proof-grid { grid-template-columns: 1fr; }
   .nav__links, .nav__cta { display: none; }
   .nav__burger { display: flex; }
