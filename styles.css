@@ -616,11 +616,11 @@ h1, h2, h3 {
 .wwf__item--featured .wwf__badge { width: 72px; height: 72px; border-width: 3px; border-color: var(--cyan-400); box-shadow: 0 0 22px rgba(53,229,243,0.4); }
 .wwf__name { font-family: var(--font-mono); font-size: 0.85rem; color: var(--off-white); }
 .wwf__name em { color: var(--cyan-400); font-style: normal; }
-@media (max-width: 700px) {
-  .wwf__timeline { flex-direction: column; align-items: center; overflow-x: visible; }
-  .wwf__timeline::before { display: none; }
-  .wwf__item { width: auto; }
-}
+/* Mobile keeps the same horizontal, swipe-to-scroll row as desktop/tablet
+   (native touch momentum scrolling on overflow-x:auto) instead of stacking
+   11 stops vertically, which made the page dramatically taller. Padding is
+   left as-is at every width — it's what keeps the featured badges' glow
+   (see comment above) from clipping, not just a desktop-only affordance. */
 
 /* ---------- ASCII Cat Gallery ---------- */
 .gallery { background: rgba(10,10,10,0.45); padding: 100px 24px; }
