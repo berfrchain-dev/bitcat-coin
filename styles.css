@@ -297,6 +297,10 @@ h1, h2, h3 {
 .nav__links { display: flex; gap: 26px; font-family: var(--font-display); font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.02em; }
 .nav__links a { color: var(--slate-300); opacity: 0.9; transition: color 0.15s; }
 .nav__links a:hover { color: var(--cyan-400); }
+/* Desktop already has its own BUY button (.nav__cta) next to the burger —
+   this is a mobile-only shortcut inside the dropdown, since .nav__cta is
+   hidden there in favor of the hamburger menu. */
+.nav__links-buy { display: none; }
 .nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
 .nav__burger span { width: 22px; height: 2px; background: var(--white); }
 
@@ -741,10 +745,21 @@ h1, h2, h3 {
 @media (max-width: 900px) {
   .hero { text-align: center; padding-top: 120px; }
   .hero__content { max-width: 460px; margin-left: auto; margin-right: auto; }
-  .hero__actions, .hero__ca { justify-content: center; margin-left: auto; margin-right: auto; }
+  .hero__actions { justify-content: center; margin-left: auto; margin-right: auto; }
+  /* .hero__ca is inline-flex, so margin:auto never centered it — auto margins
+     only resolve on block boxes/flex items, not on an inline-level box's own
+     position in its line. Its content (label + truncated CA + copy button)
+     was also wider than the available mobile width, so it overflowed off one
+     side instead of centering. Switching to a block-level flex box with
+     margin:0 auto centers it properly, and shrinking the truncated value
+     keeps the whole pill inside the viewport so there's nothing left to
+     overflow in the first place. */
+  .hero__ca { display: flex; width: fit-content; max-width: 100%; margin: 28px auto 0; justify-content: center; }
+  .hero__ca-value { max-width: 130px; }
   .hero__mantra { margin-left: auto; margin-right: auto; text-align: left; }
   .proof-grid { grid-template-columns: 1fr; }
   .nav__links, .nav__cta { display: none; }
   .nav__burger { display: flex; }
   .nav.nav--open .nav__links { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--ink-950); padding: 20px 24px; gap: 18px; border-bottom: 1px solid rgba(53,229,243,0.25); }
+  .nav.nav--open .nav__links-buy { display: inline-flex; align-self: flex-start; margin-top: 4px; }
 }

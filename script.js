@@ -164,9 +164,13 @@ if (rewardsCard || liveHolderCount) {
 const stickyCta = document.getElementById('stickyCta');
 if (stickyCta) {
   const heroEl = document.querySelector('.hero');
+  const footerEl = document.querySelector('.footer');
   const toggleSticky = () => {
     const heroBottom = heroEl ? heroEl.getBoundingClientRect().bottom : 0;
-    stickyCta.classList.toggle('is-visible', heroBottom < 0);
+    // Hides again once the footer starts entering view, so the fixed button
+    // doesn't sit on top of the footer's own content underneath it.
+    const footerTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
+    stickyCta.classList.toggle('is-visible', heroBottom < 0 && footerTop > window.innerHeight);
   };
   window.addEventListener('scroll', toggleSticky, { passive: true });
   toggleSticky();
