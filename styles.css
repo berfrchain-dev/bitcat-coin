@@ -433,6 +433,7 @@ h1, h2, h3 {
   text-shadow: 0 0 10px rgba(53,229,243,0.4);
   white-space: pre;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 .seal-caption { margin-top: 14px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--slate-300); }
 .lore__translation { max-width: 500px; margin: 40px auto 0; text-align: center; font-family: var(--font-body); font-size: 1.1rem; color: var(--slate-300); }
