@@ -489,9 +489,9 @@ h1, h2, h3 {
   pointer-events: none;
   animation: stonkCatPulse 3.2s ease-in-out infinite;
 }
-.how__card--01::after { background-image: url('assets/cats/THE DOORSTEP assets/card1.png'); animation-delay: 0s; }
-.how__card--02::after { background-image: url('assets/cats/THE DOORSTEP assets/card2.png'); animation-delay: 0.4s; }
-.how__card--03::after { background-image: url('assets/cats/THE DOORSTEP assets/card3.jpg'); animation-delay: 0.8s; }
+.how__card--01::after { background-image: url('assets/doorstep/card-1.webp'); animation-delay: 0s; }
+.how__card--02::after { background-image: url('assets/doorstep/card-2.webp'); animation-delay: 0.4s; }
+.how__card--03::after { background-image: url('assets/doorstep/card-3.webp'); animation-delay: 0.8s; }
 @media (prefers-reduced-motion: reduce) { .how__card::after { animation: none; opacity: 0.4; } }
 @media (max-width: 760px) { .how__grid { grid-template-columns: 1fr; } }
 
@@ -507,7 +507,7 @@ h1, h2, h3 {
   width: calc(100% + 88px);
   margin: 0 -44px 28px;
   height: clamp(190px, 32vw, 320px);
-  background-image: linear-gradient(to bottom, transparent 38%, var(--panel-700) 94%), url('assets/cats/catstonksession.png');
+  background-image: linear-gradient(to bottom, transparent 38%, var(--panel-700) 94%), url('assets/cats/catstonksession.webp');
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -525,7 +525,7 @@ h1, h2, h3 {
   left: 0;
   right: 0;
   height: clamp(190px, 32vw, 320px);
-  background-image: url('assets/cats/catstonksession.png');
+  background-image: url('assets/cats/catstonksession.webp');
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -699,7 +699,7 @@ h1, h2, h3 {
   left: 0;
   right: 0;
   height: clamp(170px, 26vw, 300px);
-  background-image: url('assets/cats/buybitcat-wide.png');
+  background-image: url('assets/cats/buybitcat-wide.webp');
   background-size: cover;
   background-position: center 46%;
   background-repeat: no-repeat;
