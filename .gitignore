@@ -1,1 +1,12 @@
-.vercel
+# Local tooling
+node_modules/
+.vercel/
+
+# Environment and secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
