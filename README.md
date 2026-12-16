@@ -1,7 +1,7 @@
 # $BITCAT
 
 Marketing site for **$BITCAT**, a Solana meme token paired with Bitcoin on its launchpad, whose trading fees are distributed to holders in WBTC.
-The site tells the project's lore, shows the contract address, and displays live reward statistics.
+The site tells the project's lore, shows a pre-launch notice where the contract address will go, and displays live reward statistics.
 
 **Production:** https://bitcatsol.com/ (redirects to `https://www.bitcatsol.com/`)
 
@@ -58,7 +58,7 @@ There is no build step and no package manager. The only third-party library is t
 │   └── three/                    three.js 0.160.0 global build and its MIT license
 ├── docs/
 │   ├── ARCHITECTURE.md           Runtime design, data flow, modules, known limitations
-│   ├── CONTENT.md                How to edit copy, gallery, timeline and the token address
+│   ├── CONTENT.md                How to edit copy, gallery, timeline and publish the token address
 │   ├── OPERATIONS.md             Deployment, cache busting, rollback and troubleshooting
 │   └── LORE.md                   Brand lore, lexicon, voice and copy guardrails
 ├── index.html
@@ -102,13 +102,13 @@ The site has **no environment variables and no secrets**. Project constants are 
 
 | Constant | Location |
 | --- | --- |
-| Token mint (contract address) | `api/rewards.js` (`MINT`), and `index.html` (contract address chip plus every launchpad link) |
+| Token mint (contract address) | `api/rewards.js` (`MINT`, used only by the rewards proxy). The page shows no address before launch. |
 | Rewards upstream URL | `api/rewards.js` (`UPSTREAM`) |
 | Minimum holding shown in the rewards footnote ("min $20") | `index.html`, `.rewards__footnote`; must match the API's `minHoldingUsd` |
 | Trading page and X (Twitter) links | `index.html`, community section |
 | Asset versions for cache busting (`?v=`) | `index.html`, the `<link>` and `<script>` tags |
 
-Changing the token address means updating every location. See [docs/CONTENT.md](docs/CONTENT.md#changing-the-token-address).
+Publishing the address at launch touches the hero chip and every launchpad link. See [docs/CONTENT.md](docs/CONTENT.md#publishing-the-token-address).
 
 ## Rewards API
 

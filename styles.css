@@ -393,6 +393,9 @@ h1, h2, h3 {
 .hero__launchpad a:hover { color: var(--white); }
 .copy-btn { background: var(--cyan-400); color: var(--ink-950); border: none; border-radius: var(--radius-pill); padding: 8px 16px; font-family: var(--font-display); font-size: 0.56rem; cursor: pointer; font-weight: 400; }
 .copy-btn:hover { background: var(--cyan-300); }
+/* Pre-launch state: a notice instead of an address, so no copy button and the text wraps. */
+.hero__ca--pending { padding: 10px 20px; }
+.hero__ca-value.hero__ca-value--pending { max-width: 300px; white-space: normal; overflow: visible; line-height: 1.4; }
 
 /* ---------- Lore / Proof ---------- */
 .lore { padding: 100px 24px; max-width: 1020px; margin: 0 auto; }

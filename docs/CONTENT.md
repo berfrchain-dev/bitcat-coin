@@ -16,7 +16,7 @@ How to change copy, images and links without breaking layout or behavior. All co
 
 | Section | Anchor | Notes |
 | --- | --- | --- |
-| Hero | `#top` | Title, mantra (hidden on mobile), calls to action, contract address chip. |
+| Hero | `#top` | Title, mantra (hidden on mobile), calls to action, contract address chip (a pre-launch notice until launch). |
 | The Seal | `#lore` | Proof cards, Bitcoin transaction hash, the sealed ASCII cat. |
 | The Nine Laws | `#laws` | Ordered list; law IX stays redacted. |
 | The Doorstep | `#how` | Three illustrated cards explaining rewards. |
@@ -77,25 +77,30 @@ Logos are shown small; 64 to 128 px square PNGs are enough.
 
 Card artwork lives in `assets/doorstep/` (`card-1.webp` to `card-3.webp`). Each image appears twice: as an `<img>` in `index.html` and as a CSS background in `styles.css` (`.how__card--01::after` and its siblings). Replace both paths together, then bump `styles.css?v=`.
 
-## Changing the token address
+## Publishing the token address
 
-The mint address appears in five places. Update all of them in the same pull request:
+The page is in its pre-launch state. The hero chip shows a notice instead of an address and has no copy button, and every launchpad link points to the stonkfun.xyz home page. Never put an address on the page before it is the official one: people copy whatever the chip shows.
 
-| File | Location |
+At launch, make these changes in one pull request:
+
+| File | Change |
 | --- | --- |
-| `api/rewards.js` | `MINT` constant (drives the live rewards). |
-| `index.html` | `#caValue`, both the `title` attribute and the text. |
-| `index.html` | Hero launchpad link (`.hero__launchpad`). |
-| `index.html` | Rewards footnote link (`.rewards__footnote`). |
-| `index.html` | "Stonk" button in the buy section. |
+| `index.html` | `.hero__ca`: remove the `hero__ca--pending` modifier. |
+| `index.html` | `#caValue`: remove `hero__ca-value--pending`, put the address in the text and in a `title` attribute. |
+| `index.html` | After `#caValue`, add the copy button back: `<button class="copy-btn" id="copyBtn" type="button">copy</button>`. `script.js` wires it automatically when it exists. |
+| `index.html` | Hero launchpad line (`.hero__launchpad`): "launches on" becomes "launched on", and the link goes to `https://www.stonkfun.xyz/token/<address>`. |
+| `index.html` | Rewards footnote link (`.rewards__footnote`) and the "Stonk" button in the buy section: the same token URL. |
+| `api/rewards.js` | `MINT` constant, so the rewards panel reads the launched token. |
 
 Then check:
 
 ```bash
-grep -rn "<old address>" index.html api/
+grep -rn "<address>" index.html api/
 ```
 
 The Axiom link in the buy section uses the market's address, not the mint, and must be updated separately.
+
+The `.hero__ca--pending` and `.hero__ca-value--pending` rules in `styles.css` can stay: nothing uses them once the modifiers are gone.
 
 ## Social previews
 

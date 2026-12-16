@@ -99,7 +99,7 @@ Each block looks up its own elements and returns early when they are missing.
 | --- | --- | --- |
 | Matrix rain | `#matrixRain` | Full-viewport canvas redrawn about 18 times per second; pauses while the tab is hidden; a single static frame under reduced motion. |
 | Mobile nav | `#navBurger`, `.nav` | Toggles `nav--open`; closes on link click. |
-| Copy buttons | `#copyBtn`/`#caValue`, `#txCopyBtn`/`#txValue` | Clipboard API; needs HTTPS or localhost. |
+| Copy buttons | `#copyBtn`/`#caValue`, `#txCopyBtn`/`#txValue` | Clipboard API; needs HTTPS or localhost. A missing button is skipped, which is the pre-launch state of `#copyBtn`. |
 | Live rewards | `#rewardsCard`, `#liveHolderCount` | Polls `/api/rewards`; see above. |
 | Sticky CTA | `#stickyCta` | Visible after the hero scrolls away and hidden again once the footer enters the viewport. |
 | ASCII cat typist | `#catTypist` | Up to 3 cats at a time typed into empty space inside non-hero sections. Placement tests every visible content element, other cats (260 px gap) and section boundaries. Disabled under reduced motion. |
