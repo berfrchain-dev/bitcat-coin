@@ -1,6 +1,6 @@
 # BITCAT / LORE BIBLE v1
 
-Source material for the site build. Written as final site copy where marked, and as direction notes where marked. Everything here is designed to be dropped into Claude Code as context.
+Source material for the site and its social channels. Sections marked SITE COPY are final copy; sections marked BUILD NOTES are direction. The live site has diverged in places (for example, it is single-page rather than having an `/origins` route); when they disagree, `index.html` is the source of truth for copy and this document is the source of truth for voice.
 
 ---
 
