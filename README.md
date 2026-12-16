@@ -1,0 +1,146 @@
+# $BITCAT
+
+Marketing site for **$BITCAT**, a Solana meme token paired with Bitcoin on its launchpad, whose trading fees are distributed to holders in WBTC.
+The site tells the project's lore, shows the contract address, and displays live reward statistics.
+
+**Production:** https://bitcatsol.com/ (redirects to `https://www.bitcatsol.com/`)
+
+---
+
+## Contents
+
+- [Overview](#overview)
+- [Tech stack](#tech-stack)
+- [Repository layout](#repository-layout)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Rewards API](#rewards-api)
+- [Deployment](#deployment)
+- [Documentation](#documentation)
+- [Legal](#legal)
+
+## Overview
+
+A single-page static site with one serverless endpoint:
+
+| Layer | What it does |
+| --- | --- |
+| `index.html` | All page content and section markup. |
+| `styles.css` | Design tokens, layout and responsive rules (terminal and ASCII art direction). |
+| `intro.js` | Once-per-session three.js intro: a mined block that explodes into an ASCII warp tunnel. |
+| `script.js` | Matrix rain background, ambient ASCII cats, copy buttons, live rewards polling, sticky call to action, scroll reveal. |
+| `api/rewards.js` | Same-origin proxy for the launchpad's rewards API. |
+
+There is no build step and no package manager. The only third-party script is three.js, loaded from a CDN for the intro.
+
+## Tech stack
+
+- **HTML5, CSS3, vanilla JavaScript (ES2020)**, served as static files.
+- **three.js 0.160** (global build from unpkg) for the intro, with WebGL feature detection and a silent fallback.
+- **Vercel Serverless Functions** (Node.js 18 or later, for the global `fetch`) for `/api/rewards`.
+- **Google Fonts**: Press Start 2P (display), VT323 (body), Space Mono (code and canvas text).
+
+## Repository layout
+
+```text
+.
+├── api/
+│   └── rewards.js                Serverless proxy: GET /api/rewards
+├── assets/
+│   ├── ascii/                    ASCII cats typed into empty page space (cat1.txt to cat14.txt)
+│   ├── cats/                     Section artwork (Doorstep cards, Stonkfun and buy banners)
+│   ├── Timeline cats/            Logos for the "Who Was First?" timeline
+│   ├── catlogo.png               Logo; also the social share image and the intro cube face
+│   ├── favicon.png, logo.png     Favicon and nav logo
+│   ├── meow.mp4                  Hero and mobile intro gate video
+│   └── ...                       See docs/ARCHITECTURE.md for unused files
+├── docs/
+│   ├── ARCHITECTURE.md           Runtime design, data flow, modules, known limitations
+│   ├── CONTENT.md                How to edit copy, gallery, timeline and the token address
+│   ├── OPERATIONS.md             Deployment, cache busting, rollback and troubleshooting
+│   └── LORE.md                   Brand lore, lexicon, voice and copy guardrails
+├── index.html
+├── intro.js
+├── script.js
+├── styles.css
+├── CONTRIBUTING.md
+└── README.md
+```
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 18 or later.
+- Optional: the [Vercel CLI](https://vercel.com/docs/cli), to run the serverless function locally.
+
+### Run locally with the rewards API (recommended)
+
+```bash
+npx vercel dev
+```
+
+Serves the site and `/api/rewards` on `http://localhost:3000`. The first run asks you to link a Vercel project; the link is stored in `.vercel/`, which is git-ignored.
+
+### Run the static site only
+
+```bash
+npx serve .
+```
+
+Without the function, the rewards panel shows its error state. The ambient ASCII cats need HTTP (they are fetched as text files), so opening `index.html` from disk skips them; the intro still works.
+
+### Replay the intro
+
+The intro plays once per browser session. Append `?replayIntro` to the URL to play it again.
+
+## Configuration
+
+The site has **no environment variables and no secrets**. Project constants are hard-coded:
+
+| Constant | Location |
+| --- | --- |
+| Token mint (contract address) | `api/rewards.js` (`MINT`), and `index.html` (contract address chip plus every launchpad link) |
+| Rewards upstream URL | `api/rewards.js` (`UPSTREAM`) |
+| Minimum holding shown in the rewards footnote ("min $20") | `index.html`, `.rewards__footnote`; must match the API's `minHoldingUsd` |
+| Trading page and X (Twitter) links | `index.html`, community section |
+| Asset versions for cache busting (`?v=`) | `index.html`, the `<link>` and `<script>` tags |
+
+Changing the token address means updating every location. See [docs/CONTENT.md](docs/CONTENT.md#changing-the-token-address).
+
+## Rewards API
+
+`GET /api/rewards` returns the launchpad's reward statistics for the $BITCAT mint.
+
+| Status | Body |
+| --- | --- |
+| `200` | Upstream JSON, passed through unchanged. |
+| `502` | `{ "error": "upstream_error" }` when the upstream answers with a non-2xx status. |
+| `502` | `{ "error": "fetch_failed" }` when the upstream cannot be reached or returns invalid JSON. |
+
+The page polls the endpoint every 30 seconds. The full response contract is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#response-contract).
+
+## Deployment
+
+The repository is connected to Vercel:
+
+- A push to `master` deploys to production.
+- Every other branch and pull request gets a preview deployment.
+
+No build command is configured. After changing `styles.css`, `script.js` or `intro.js`, bump its `?v=` number in `index.html` (see [docs/OPERATIONS.md](docs/OPERATIONS.md#cache-busting)).
+
+## Documentation
+
+| Document | Audience |
+| --- | --- |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Engineers changing behavior or the API. |
+| [docs/CONTENT.md](docs/CONTENT.md) | Anyone updating copy, images or links. |
+| [docs/OPERATIONS.md](docs/OPERATIONS.md) | Whoever deploys, rolls back or handles incidents. |
+| [docs/LORE.md](docs/LORE.md) | Anyone writing copy, posts or new sections. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Everyone opening a pull request. |
+
+## Legal
+
+- $BITCAT is a meme token. Rewards depend on trading volume and are not guaranteed. Nothing on the site is investment advice.
+- Logos of other tokens in the "Who Was First?" timeline belong to their respective projects and are shown for commentary.
+- No open-source license is granted. All rights reserved.
