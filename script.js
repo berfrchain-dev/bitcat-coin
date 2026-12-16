@@ -1,3 +1,16 @@
+/**
+ * $BITCAT landing page behavior.
+ *
+ * Classic script loaded at the end of <body>, so it runs before the deferred
+ * intro.js. Every block looks up its own elements and does nothing when they
+ * are missing. Overview of each block: docs/ARCHITECTURE.md#front-end-modules.
+ */
+
+/* ---------- Matrix rain background ---------- */
+
+// Full-viewport canvas redrawn about 18 times per second (one frame every 55 ms)
+// rather than at the display rate, which keeps it cheap. Under reduced motion a
+// single static frame is drawn instead.
 (function matrixRain() {
   const canvas = document.getElementById('matrixRain');
   if (!canvas) return;
@@ -67,8 +80,14 @@
   requestAnimationFrame(loop);
 })();
 
+/* ---------- Intro handshake ---------- */
+
+// intro.js waits for this signal before starting. The flag covers the case where
+// intro.js runs after the event already fired; the event covers the reverse.
 window.__bitcatPreloaded = true;
 document.dispatchEvent(new CustomEvent('bitcat:preloaded'));
+
+/* ---------- Mobile navigation ---------- */
 
 const burger = document.getElementById('navBurger');
 const nav = document.querySelector('.nav');
@@ -79,6 +98,15 @@ if (burger && nav) {
   );
 }
 
+/* ---------- Copy buttons ---------- */
+
+/**
+ * Copies an element's text to the clipboard and confirms on the button.
+ * The Clipboard API needs a secure context (HTTPS or localhost).
+ *
+ * @param {string} btnId Button id.
+ * @param {string} valueId Id of the element whose text is copied.
+ */
 function wireCopyButton(btnId, valueId) {
   const btn = document.getElementById(btnId);
   const value = document.getElementById(valueId);
@@ -97,6 +125,14 @@ function wireCopyButton(btnId, valueId) {
 wireCopyButton('copyBtn', 'caValue');
 wireCopyButton('txCopyBtn', 'txValue');
 
+/* ---------- Live rewards ---------- */
+
+// Polls the same-origin proxy (api/rewards.js). The response contract is
+// documented in docs/ARCHITECTURE.md#response-contract.
+const REWARDS_POLL_MS = 30000;
+// Shown in the buy section when the API is unreachable. Static number: update it
+// periodically so it stays close to the real holder count.
+const HOLDER_COUNT_FALLBACK = '90+';
 const rewardsCard = document.getElementById('rewardsCard');
 const liveHolderCount = document.getElementById('liveHolderCount');
 if (rewardsCard || liveHolderCount) {
@@ -112,12 +148,17 @@ if (rewardsCard || liveHolderCount) {
   const usd = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
   const num = (n) => new Intl.NumberFormat('en-US').format(Math.round(n));
 
+  /**
+   * Formats a reward-asset amount. Whole amounts get up to 4 decimals; small
+   * WBTC amounts keep up to 8 (satoshi precision) without trailing zeros.
+   */
   function fmtToken(n) {
     if (!n) return '0';
     if (n >= 1) return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(n);
     return n.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
   }
 
+  /** Formats an ISO 8601 timestamp as a short relative time, e.g. "5m ago". */
   function timeAgo(iso) {
     const mins = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
     if (mins < 1) return 'just now';
@@ -127,6 +168,11 @@ if (rewardsCard || liveHolderCount) {
     return `${Math.floor(hours / 24)}d ago`;
   }
 
+  /**
+   * Fetches the rewards and fills the card. `cache: 'no-store'` keeps the
+   * browser from serving a stale copy between polls. The card's data-state
+   * (loading, ready, error) drives its styling.
+   */
   async function loadRewards() {
     try {
       const res = await fetch('/api/rewards', { cache: 'no-store' });
@@ -153,13 +199,15 @@ if (rewardsCard || liveHolderCount) {
       }
     } catch (err) {
       if (rewardsCard) rewardsCard.dataset.state = 'error';
-      if (liveHolderCount) liveHolderCount.textContent = '90+';
+      if (liveHolderCount) liveHolderCount.textContent = HOLDER_COUNT_FALLBACK;
     }
   }
 
   loadRewards();
-  setInterval(loadRewards, 30000);
+  setInterval(loadRewards, REWARDS_POLL_MS);
 }
+
+/* ---------- Sticky mobile CTA ---------- */
 
 const stickyCta = document.getElementById('stickyCta');
 if (stickyCta) {
@@ -176,6 +224,12 @@ if (stickyCta) {
   toggleSticky();
 }
 
+/* ---------- Ambient ASCII cat typist ---------- */
+
+// Types ASCII cats from assets/ascii/ into empty space inside non-hero sections,
+// at most three at a time, then blinks them out. Placement is rejection sampling:
+// random candidates are tested against every visible content element, other cats
+// and section boundaries. Skipped under reduced motion.
 (function catTypist() {
   const layer = document.getElementById('catTypist');
   if (!layer) return;
@@ -355,6 +409,10 @@ if (stickyCta) {
   }
 })();
 
+/* ---------- Scroll reveal ---------- */
+
+// Fades each .reveal section in once. Without IntersectionObserver, or under
+// reduced motion, everything is shown immediately.
 const revealEls = document.querySelectorAll('.reveal');
 if (revealEls.length) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

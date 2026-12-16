@@ -1,3 +1,17 @@
+/**
+ * $BITCAT intro: block 322,917 is mined, explodes, and the camera rides an
+ * ASCII warp tunnel into the site.
+ *
+ * Plays once per browser session (sessionStorage key `bitcatIntroSeen`; add
+ * `?replayIntro` to the URL to clear it). Skipped under reduced motion, without
+ * WebGL, or when three.js failed to load. Any runtime error hides the overlay so
+ * the page is never blocked. On mobile the intro ends on a cat video gate that
+ * waits for ENTER instead of fading out. Timeline: docs/ARCHITECTURE.md#intro-introjs.
+ *
+ * Depends on the global THREE (three.min.js, loaded with defer before this file)
+ * and on script.js signalling `bitcat:preloaded`.
+ */
+
 const overlay = document.getElementById('introOverlay');
 const canvas = document.getElementById('introCanvas');
 const caption = document.getElementById('introCaption');
