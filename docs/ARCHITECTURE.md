@@ -9,21 +9,20 @@ flowchart LR
     B[Browser] -- static files --> V[Vercel CDN]
     B -- GET /api/rewards every 30 s --> F[Vercel Function<br/>api/rewards.js]
     F -- GET /api/rewards?mint=... --> U[Launchpad rewards API<br/>stonkfun.xyz]
-    B -. three.js .-> C[unpkg CDN]
     B -. fonts .-> G[Google Fonts]
 ```
 
-Live data only reaches the browser through the same-origin function. The two third-party origins are static: three.js for the intro and Google Fonts.
+Live data only reaches the browser through the same-origin function. The only third-party origin the page loads from is Google Fonts; three.js is self-hosted.
 
 ## Script loading order
 
 | Order | Script | How it loads | Notes |
 | --- | --- | --- | --- |
 | 1 | `script.js` | Classic script at the end of `<body>` | Runs first. Sets `window.__bitcatPreloaded` and dispatches `bitcat:preloaded`. |
-| 2 | `three.min.js` | `defer`, from unpkg | Exposes the global `THREE`. |
+| 2 | `vendor/three/three-0.160.0.min.js` | `defer` | Exposes the global `THREE`. Logs a deprecation warning for the global build; harmless. |
 | 3 | `intro.js` | `defer` | Waits for `bitcat:preloaded` (or reads the flag if it already fired), then starts the intro. |
 
-`intro.js` and `three.min.js` are declared before `script.js` in the markup, but `defer` makes them run after the document is parsed, so `script.js` always runs first. The flag plus event pair keeps the intro correct if that order ever changes.
+`intro.js` and three.js are declared before `script.js` in the markup, but `defer` makes them run after the document is parsed, so `script.js` always runs first. The flag plus event pair keeps the intro correct if that order ever changes.
 
 ## Intro (`intro.js`)
 
@@ -40,7 +39,7 @@ The intro plays once per browser session, over a fixed overlay.
 Skip conditions, checked in `shouldPlay()`:
 
 - `prefers-reduced-motion: reduce` is set.
-- WebGL is unavailable or `THREE` failed to load (for example, the CDN is blocked).
+- WebGL is unavailable or `THREE` failed to load.
 - The session has already seen it (`sessionStorage.bitcatIntroSeen`). `?replayIntro` clears that key.
 
 Any exception during the intro hides the overlay, so a failure never blocks the page. The skip button is removed from the DOM on mobile, where ENTER is the only way through. Without JavaScript, a `<noscript>` style hides the overlay.
@@ -124,7 +123,7 @@ Each block looks up its own elements and returns early when they are missing.
 
 - No secrets, keys or environment variables exist in the codebase.
 - The proxy has no user-controlled input; the upstream URL is a constant.
-- **three.js is loaded from unpkg without Subresource Integrity.** If that CDN is compromised, it can run arbitrary script on the site. Add an `integrity` attribute with the published hash, or self-host the file.
+- **three.js is self-hosted** (`vendor/three/`), so no third-party script runs on the page. The file is the unmodified `build/three.min.js` from the npm package `three@0.160.0`, verified against the registry's published sha512 integrity hash. Upgrade it the same way: take the file from the npm tarball, check the hash, and give it a new versioned name.
 - No security headers (Content Security Policy, `X-Frame-Options`) are configured.
 
 ## Known limitations
@@ -132,10 +131,9 @@ Each block looks up its own elements and returns early when they are missing.
 | Limitation | Impact | Suggested fix |
 | --- | --- | --- |
 | Most sections need JavaScript. `.reveal` sections start at `opacity: 0`. | Without JavaScript, only the hero is visible. | Extend the existing `<noscript>` style to show `.reveal`. |
-| Oversized artwork: `card2.png` is 3.7 MB at 2016 x 2114, `card3.jpg` 0.8 MB at 4032 x 4228, `catstonksession.png` 1 MB. | Several MB of avoidable download, mostly on mobile. | Export at 2x display size as WebP (typically under 150 KB each). |
+| `catlogo.png` is 4320 x 4320. It is used as the share image, the footer logo and the intro cube face. | Decoding it takes about 75 MB of memory, noticeable on low-end phones. | Keep it for `og:image`; use a 512 px copy for the footer and the intro. |
 | `meow.mp4` is referenced four times with `preload="auto"` (hero and intro gate, each with a blurred glow copy). | One download, but up to four simultaneous video decoders. | Build the glow from a single video, and use `preload="none"` for the gate on desktop. |
-| About 16 MB of unused files, including `bannergato.png`, `cats/cute-dot-matrix-cat-icon.png`, `cats/vector-stencil-pixel-art-cat-white.png`, `cats/cat1.svg`, `cats/cat2.svg`, `cats/buybitcat.jpg`, `cats/submiturart.png`, `video hero session/`, `ASCII Cats Gallery/` (a copy of `ascii/`), and duplicates of the timeline logos. | Repository weight only; unused files are never downloaded by visitors. | Remove after confirming nothing external links to them. |
-| Asset paths contain spaces (`THE DOORSTEP assets/`, `Timeline cats/`). | Fragile in tooling and when shared as URLs. | Rename to kebab-case in a dedicated change. |
+| Timeline logos are split between `assets/Timeline cats/` (a path with a space) and the assets root. | Fragile in tooling and when shared as URLs. | Move them all to `assets/timeline/` in a dedicated change. |
 | The ASCII cat typist fetches 14 text files on every visit. | 14 small requests. | Bundle them into one JSON file. |
 | `<meta http-equiv="Cache-Control">` tags. | Modern browsers ignore them for HTTP caching. | Rely on `?v=` cache busting (already in place) or set headers in `vercel.json`. |
 | No edge caching on `/api/rewards`, and the upstream response is not validated. | Upstream load scales with open tabs; a contract change shows `NaN`. | See [Caching](#caching); check required fields before rendering. |

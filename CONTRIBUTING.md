@@ -22,7 +22,7 @@ Types in use: `feat`, `fix`, `refactor`, `docs`, `chore`, `perf`. Scopes match p
 ## Code style
 
 - Two-space indentation, single quotes in JavaScript, semicolons.
-- No dependencies or build tooling unless a pull request makes the case for them. three.js stays pinned to an exact version.
+- No dependencies or build tooling unless a pull request makes the case for them. three.js is vendored at an exact version in `vendor/three/`; never load scripts from a third-party CDN.
 - BEM class names, design tokens from `:root`, `id`s reserved for JavaScript hooks. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#styling-conventions).
 - Comments explain why, not what.
 - Bump the `?v=` query in `index.html` for every changed stylesheet or script.

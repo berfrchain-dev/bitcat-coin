@@ -7,7 +7,7 @@ How to change copy, images and links without breaking layout or behavior. All co
 - **Stay in voice.** Use the lexicon (staff, doorstep, the drop, the box). Never promise yields, percentages or projections; describe the mechanic, not the outcome.
 - **Every meaningful image needs `alt` text.** Purely decorative graphics get `alt=""` plus `aria-hidden="true"`.
 - **External links** use `target="_blank" rel="noopener noreferrer"`.
-- **Keep files small.** Target under 300 KB per image; prefer WebP or JPEG for artwork and PNG only for small logos.
+- **Keep files small.** Export artwork as WebP at twice its largest display width (1200 to 1800 px is plenty) and aim for under 150 KB; use PNG only for small logos.
 - **Strip metadata before committing.** Design tools (Canva, Photoshop) embed account names and IDs in exported files. See [CONTRIBUTING.md](../CONTRIBUTING.md#privacy-and-secrets).
 - Element `id`s are JavaScript hooks. Renaming one requires the matching change in `script.js` or `intro.js`.
 - After editing `styles.css`, `script.js` or `intro.js`, bump the file's `?v=` number in `index.html`.
@@ -75,7 +75,7 @@ Logos are shown small; 64 to 128 px square PNGs are enough.
 
 ### Doorstep cards
 
-Each card's image appears twice: as an `<img>` in `index.html` and as a CSS background in `styles.css` (`.how__card--01::after` and its siblings). Replace both paths together.
+Card artwork lives in `assets/doorstep/` (`card-1.webp` to `card-3.webp`). Each image appears twice: as an `<img>` in `index.html` and as a CSS background in `styles.css` (`.how__card--01::after` and its siblings). Replace both paths together, then bump `styles.css?v=`.
 
 ## Changing the token address
 

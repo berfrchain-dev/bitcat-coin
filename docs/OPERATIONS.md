@@ -57,7 +57,7 @@ Both `bitcatsol.com` and `www.bitcatsol.com` are configured in the Vercel projec
 | --- | --- | --- |
 | Rewards card in error state | Upstream API down or changed. | Run the health check; compare the JSON with the contract in [ARCHITECTURE.md](ARCHITECTURE.md#response-contract). |
 | Rewards card shows `NaN` | Upstream renamed or removed a field. | Update `loadRewards` in `script.js`. |
-| Intro never plays | Already seen this session, reduced motion, no WebGL, or the three.js CDN is blocked. | Open with `?replayIntro`; check the console for `THREE` errors. |
+| Intro never plays | Already seen this session, reduced motion, no WebGL, or `vendor/three/` missing from the deployment. | Open with `?replayIntro`; check the console for `THREE` errors and the network tab for the three.js file. |
 | Visitors see an old version after a deploy | `?v=` not bumped. | Bump the version of the changed file in `index.html`. |
 | Ambient ASCII cats missing | Page opened from disk, reduced motion, or `assets/ascii/` not reachable. | Serve over HTTP; check the network tab for the `.txt` requests. |
 | "copy" button shows "oops" | Clipboard API unavailable (non-HTTPS origin or denied permission). | Serve over HTTPS or localhost. |

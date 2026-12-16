@@ -31,12 +31,12 @@ A single-page static site with one serverless endpoint:
 | `script.js` | Matrix rain background, ambient ASCII cats, copy buttons, live rewards polling, sticky call to action, scroll reveal. |
 | `api/rewards.js` | Same-origin proxy for the launchpad's rewards API. |
 
-There is no build step and no package manager. The only third-party script is three.js, loaded from a CDN for the intro.
+There is no build step and no package manager. The only third-party library is three.js, vendored in `vendor/three/` and served from the site's own origin.
 
 ## Tech stack
 
 - **HTML5, CSS3, vanilla JavaScript (ES2020)**, served as static files.
-- **three.js 0.160** (global build from unpkg) for the intro, with WebGL feature detection and a silent fallback.
+- **three.js 0.160.0** (global build, self-hosted) for the intro, with WebGL feature detection and a silent fallback.
 - **Vercel Serverless Functions** (Node.js 18 or later, for the global `fetch`) for `/api/rewards`.
 - **Google Fonts**: Press Start 2P (display), VT323 (body), Space Mono (code and canvas text).
 
@@ -48,12 +48,14 @@ There is no build step and no package manager. The only third-party script is th
 │   └── rewards.js                Serverless proxy: GET /api/rewards
 ├── assets/
 │   ├── ascii/                    ASCII cats typed into empty page space (cat1.txt to cat14.txt)
-│   ├── cats/                     Section artwork (Doorstep cards, Stonkfun and buy banners)
-│   ├── Timeline cats/            Logos for the "Who Was First?" timeline
+│   ├── cats/                     Stonkfun and buy section banners (WebP)
+│   ├── doorstep/                 Doorstep card artwork (WebP)
+│   ├── Timeline cats/            Logos for the "Who Was First?" timeline (plus a few at the assets root)
 │   ├── catlogo.png               Logo; also the social share image and the intro cube face
 │   ├── favicon.png, logo.png     Favicon and nav logo
-│   ├── meow.mp4                  Hero and mobile intro gate video
-│   └── ...                       See docs/ARCHITECTURE.md for unused files
+│   └── meow.mp4                  Hero and mobile intro gate video
+├── vendor/
+│   └── three/                    three.js 0.160.0 global build and its MIT license
 ├── docs/
 │   ├── ARCHITECTURE.md           Runtime design, data flow, modules, known limitations
 │   ├── CONTENT.md                How to edit copy, gallery, timeline and the token address
