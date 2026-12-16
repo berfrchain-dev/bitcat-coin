@@ -130,11 +130,11 @@ wireCopyButton('txCopyBtn', 'txValue');
 // Polls the same-origin proxy (api/rewards.js). The response contract is
 // documented in docs/ARCHITECTURE.md#response-contract.
 const REWARDS_POLL_MS = 30000;
-// Shown in the buy section when the API is unreachable. Static number: update it
-// periodically so it stays close to the real holder count.
-const HOLDER_COUNT_FALLBACK = '90+';
 const rewardsCard = document.getElementById('rewardsCard');
 const liveHolderCount = document.getElementById('liveHolderCount');
+// The "N holders" line in the buy section starts hidden and appears only with a
+// real count, so the page never shows a made-up number.
+const liveHolderLine = liveHolderCount ? liveHolderCount.closest('.community__live') : null;
 if (rewardsCard || liveHolderCount) {
   const elDistributedUsd = document.getElementById('rwDistributedUsd');
   const elDistributedTokens = document.getElementById('rwDistributedTokens');
@@ -171,13 +171,21 @@ if (rewardsCard || liveHolderCount) {
   /**
    * Fetches the rewards and fills the card. `cache: 'no-store'` keeps the
    * browser from serving a stale copy between polls. The card's data-state
-   * (loading, ready, error) drives its styling.
+   * (loading, ready, prelaunch, error) drives its styling.
    */
+  let pollTimer = null;
   async function loadRewards() {
     try {
       const res = await fetch('/api/rewards', { cache: 'no-store' });
       if (!res.ok) throw new Error('bad response');
       const data = await res.json();
+
+      // Before launch the proxy answers { live: false }: show the notice, stop polling.
+      if (data.live === false) {
+        if (rewardsCard) rewardsCard.dataset.state = 'prelaunch';
+        clearInterval(pollTimer);
+        return;
+      }
       const symbol = data.quoteSymbol || 'WBTC';
 
       if (rewardsCard) {
@@ -194,17 +202,18 @@ if (rewardsCard || liveHolderCount) {
 
         rewardsCard.dataset.state = 'ready';
       }
-      if (liveHolderCount) {
+      if (liveHolderLine) {
         liveHolderCount.textContent = num(data.holderCount);
+        liveHolderLine.hidden = false;
       }
     } catch (err) {
       if (rewardsCard) rewardsCard.dataset.state = 'error';
-      if (liveHolderCount) liveHolderCount.textContent = HOLDER_COUNT_FALLBACK;
     }
   }
 
+  // loadRewards() yields at its first await, so pollTimer is set before any response arrives.
   loadRewards();
-  setInterval(loadRewards, REWARDS_POLL_MS);
+  pollTimer = setInterval(loadRewards, REWARDS_POLL_MS);
 }
 
 /* ---------- Sticky mobile CTA ---------- */

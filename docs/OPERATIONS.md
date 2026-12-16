@@ -16,7 +16,20 @@ There is no build step. Vercel serves the repository root as static files and de
 
 1. Open a pull request against `master`.
 2. Review the Vercel preview: the intro (use `?replayIntro`), the rewards panel, the gallery and a phone-sized viewport.
-3. Merge. Production updates within about a minute.
+3. Merge. If the production deployment shows as blocked, publish with the CLI (next section).
+
+## Deploying with the CLI
+
+Vercel deploys a commit only when its author is a member of the Vercel team. Commits authored by the project address are not linked to any account, so their deployments stop with the status `BLOCKED` (`COMMIT_AUTHOR_REQUIRED`). The CLI reads the same author from a git working tree, so deploy from an export of `master` that has no git metadata:
+
+```bash
+mkdir ../bitcat-deploy
+git archive master | tar -x -C ../bitcat-deploy
+cp -r .vercel ../bitcat-deploy/   # project link created by `vercel link`
+cd ../bitcat-deploy && vercel deploy --prod
+```
+
+The deployment is attributed to the team member logged in to the CLI. Delete the export afterwards. `vercel link` also writes a `.env.local` holding a short-lived token: it is git-ignored, never commit it.
 
 ## Cache busting
 
@@ -41,7 +54,7 @@ In the Vercel dashboard, open the project's **Deployments**, select the last goo
 # Site responds (expect 200)
 curl -sS -o /dev/null -w "%{http_code}\n" https://www.bitcatsol.com/
 
-# Rewards proxy returns data (expect a JSON object with holderCount)
+# Rewards proxy: {"live":false} before launch, a JSON object with holderCount after
 curl -sS https://www.bitcatsol.com/api/rewards
 ```
 

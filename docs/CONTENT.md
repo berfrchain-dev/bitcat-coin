@@ -90,7 +90,7 @@ At launch, make these changes in one pull request:
 | `index.html` | After `#caValue`, add the copy button back: `<button class="copy-btn" id="copyBtn" type="button">copy</button>`. `script.js` wires it automatically when it exists. |
 | `index.html` | Hero launchpad line (`.hero__launchpad`): "launches on" becomes "launched on", and the link goes to `https://www.stonkfun.xyz/token/<address>`. |
 | `index.html` | Rewards footnote link (`.rewards__footnote`) and the "Stonk" button in the buy section: the same token URL. |
-| `api/rewards.js` | `MINT` constant, so the rewards panel reads the launched token. |
+| `api/rewards.js` | `MINT` constant. This one value turns the rewards panel and the buy section's holder line live; while it is empty, both stay in their pre-launch state. |
 
 Then check:
 
@@ -98,7 +98,7 @@ Then check:
 grep -rn "<address>" index.html api/
 ```
 
-The Axiom link in the buy section uses the market's address, not the mint, and must be updated separately.
+The buy section has no market link before launch. To add one (for example Axiom), use the market's address, which is not the mint, and give the link the `btn btn--outline-light` classes next to the "Stonk" button.
 
 The `.hero__ca--pending` and `.hero__ca-value--pending` rules in `styles.css` can stay: nothing uses them once the modifiers are gone.
 

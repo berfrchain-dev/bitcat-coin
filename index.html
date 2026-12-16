@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=61">
 <noscript><style>.intro-overlay{display:none}</style></noscript>
 </head>
 <body>
@@ -232,6 +232,7 @@
     </div>
 
     <div class="rewards__card" id="rewardsCard" data-state="loading">
+      <p class="rewards__pending">No drops yet. $BITCAT is not live, so the doorstep is empty. Live numbers start here at launch.</p>
       <div class="rewards__grid">
         <div class="rewards__stat">
           <span class="rewards__label">Total Left On Doorsteps</span>
@@ -494,13 +495,12 @@
       <img class="community__banner" src="assets/cats/buybitcat-wide.webp" alt="" aria-hidden="true">
       <div class="community__body">
         <h2>BUY $BITCAT</h2>
-        <p class="community__live">🐾 <strong id="liveHolderCount">...</strong> holders</p>
+        <p class="community__live" hidden>🐾 <strong id="liveHolderCount">...</strong> holders</p>
         <p class="community__callout">It Picked First.</p>
         <p class="community__desc">Nobody adopts a cat. Cats pick. This one picked a Bitcoin block in September 2014 and has not moved an inch since.</p>
         <p class="community__desc community__desc--eleven-years">Eleven years. Every top, every crash, every reason in the world to sell. It slept through all of it, because it is a cat, and cats have never once been told what a sell button is. It has been holding since before you knew what Bitcoin was, and it is watching to see how you do. /ᐠ. .ᐟ\ Ⳋ</p>
         <div class="community__actions">
           <a href="https://www.stonkfun.xyz/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Stonk</a>
-          <a href="https://axiom.trade/meme/HjTRsx1voXvXHN1L9C1YNCvKAXMkzJixnJNwjHxWSEhS?chain=sol&amp;pulseChains=sol&amp;trackerChains=sol,robinhood,bnb,eth" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">Axiom</a>
           <a href="https://x.com/stonkbitcat" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">X</a>
         </div>
       </div>
@@ -568,6 +568,6 @@ BTC                 |        | |        | |        |
 
 <a href="#community" class="sticky-cta" id="stickyCta">BUY $BITCAT →</a>
 
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>

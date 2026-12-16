@@ -112,22 +112,25 @@ Publishing the address at launch touches the hero chip and every launchpad link.
 
 ## Rewards API
 
-`GET /api/rewards` returns the launchpad's reward statistics for the $BITCAT mint.
+`GET /api/rewards` returns the launchpad's reward statistics for the $BITCAT mint. Before launch, while `MINT` in `api/rewards.js` is empty, it returns `{ "live": false }` without calling the launchpad.
 
 | Status | Body |
 | --- | --- |
+| `200` | `{ "live": false }` before launch. |
 | `200` | Upstream JSON, passed through unchanged. |
 | `502` | `{ "error": "upstream_error" }` when the upstream answers with a non-2xx status. |
 | `502` | `{ "error": "fetch_failed" }` when the upstream cannot be reached or returns invalid JSON. |
 
-The page polls the endpoint every 30 seconds. The full response contract is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#response-contract).
+The page polls the endpoint every 30 seconds and stops after a pre-launch answer. The full response contract is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#response-contract).
 
 ## Deployment
 
 The repository is connected to Vercel:
 
-- A push to `master` deploys to production.
+- A push to `master` starts a production deployment.
 - Every other branch and pull request gets a preview deployment.
+
+Vercel builds a commit only when its author is a member of the Vercel team. Commits authored by the project address are blocked, so production is published with the Vercel CLI. See [docs/OPERATIONS.md](docs/OPERATIONS.md#deploying-with-the-cli).
 
 No build command is configured. After changing `styles.css`, `script.js` or `intro.js`, bump its `?v=` number in `index.html` (see [docs/OPERATIONS.md](docs/OPERATIONS.md#cache-busting)).
 

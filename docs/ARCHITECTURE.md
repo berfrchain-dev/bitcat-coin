@@ -49,8 +49,9 @@ The warp tunnel renders to a fixed 84 x 36 character grid and is stretched by CS
 ## Rewards data flow
 
 1. `script.js` calls `GET /api/rewards` with `cache: 'no-store'` on load and every 30 seconds.
-2. `api/rewards.js` fetches `https://www.stonkfun.xyz/api/rewards?mint=<MINT>` and returns the JSON unchanged with `Cache-Control: public, max-age=20`.
-3. The front end formats values with `Intl.NumberFormat('en-US')` and sets `data-state="ready"` on the rewards card.
+2. While `MINT` is empty (before launch), `api/rewards.js` answers `200 { "live": false }` without calling the upstream. The page then shows its pre-launch notice and stops polling.
+3. Once `MINT` is set, `api/rewards.js` fetches `https://www.stonkfun.xyz/api/rewards?mint=<MINT>` and returns the JSON unchanged with `Cache-Control: public, max-age=20`.
+4. The front end formats values with `Intl.NumberFormat('en-US')` and sets `data-state` on the rewards card: `ready`, `prelaunch` or `error`.
 
 ### Response contract
 
@@ -64,7 +65,7 @@ The proxy passes the upstream body through unchanged. Fields the front end reads
 | `pendingUsd` | number | Value accumulated for the next distribution. |
 | `minDistributionUsd` | number | Threshold that triggers a distribution; drives the progress bar. |
 | `payoutCount` | number | Number of payouts sent. |
-| `holderCount` | number | Holders on payroll; also shown in the buy section. |
+| `holderCount` | number | Holders on payroll; also shown in the buy section, whose holder line stays hidden until a count arrives. |
 | `lastPayoutAt` | string (ISO 8601) | Rendered as relative time ("5m ago"). |
 
 The upstream also returns fields the site does not use yet, including `minHoldingUsd` (the qualification threshold quoted in the rewards footnote), `transferTaxBps`, `operatingFeeBps`, `quotePriceUsd` and `pendingTokens`.
@@ -75,11 +76,10 @@ If the upstream renames or removes a field, the panel shows `NaN` rather than it
 
 | Failure | Proxy response | What the visitor sees |
 | --- | --- | --- |
+| Before launch (`MINT` empty) | `200 { "live": false }` | Rewards card shows its pre-launch notice; the holder line stays hidden. |
 | Upstream returns non-2xx | `502 { "error": "upstream_error" }` | Rewards card in its error state. |
 | Network error or invalid JSON | `502 { "error": "fetch_failed" }` | Same as above. |
-| Any failure, buy section | n/a | Holder count falls back to the hard-coded `90+` in `script.js`. |
-
-The `90+` fallback is a static number and is already well below the live count. Update it periodically.
+| Any failure, buy section | n/a | The holder line stays hidden: the page never shows a made-up count. |
 
 ### Caching
 
@@ -100,7 +100,7 @@ Each block looks up its own elements and returns early when they are missing.
 | Matrix rain | `#matrixRain` | Full-viewport canvas redrawn about 18 times per second; pauses while the tab is hidden; a single static frame under reduced motion. |
 | Mobile nav | `#navBurger`, `.nav` | Toggles `nav--open`; closes on link click. |
 | Copy buttons | `#copyBtn`/`#caValue`, `#txCopyBtn`/`#txValue` | Clipboard API; needs HTTPS or localhost. A missing button is skipped, which is the pre-launch state of `#copyBtn`. |
-| Live rewards | `#rewardsCard`, `#liveHolderCount` | Polls `/api/rewards`; see above. |
+| Live rewards | `#rewardsCard`, `#liveHolderCount` | Polls `/api/rewards` and stops after a pre-launch answer; see above. |
 | Sticky CTA | `#stickyCta` | Visible after the hero scrolls away and hidden again once the footer enters the viewport. |
 | ASCII cat typist | `#catTypist` | Up to 3 cats at a time typed into empty space inside non-hero sections. Placement tests every visible content element, other cats (260 px gap) and section boundaries. Disabled under reduced motion. |
 | Scroll reveal | `.reveal` | `IntersectionObserver` adds `reveal--visible` once per section. |

@@ -580,6 +580,11 @@ h1, h2, h3 {
 .rewards__footnote a { color: var(--cyan-400); text-decoration: underline; text-underline-offset: 3px; }
 .rewards__footnote a:hover { color: var(--white); }
 .rewards__card[data-state="error"] .rewards__value::after { content: " (unavailable)"; font-family: var(--font-mono); font-size: 0.6rem; color: rgba(255,255,255,0.5); }
+/* Pre-launch: api/rewards.js answers { live: false } until MINT is set, and script.js sets this state. */
+.rewards__pending { display: none; margin: 0; font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.6; text-align: center; color: rgba(255,255,255,0.82); }
+.rewards__card[data-state="prelaunch"] .rewards__pending { display: block; }
+.rewards__card[data-state="prelaunch"] .rewards__grid,
+.rewards__card[data-state="prelaunch"] .rewards__footnote { display: none; }
 @media (max-width: 560px) { .rewards__card { padding: 30px 22px; } .rewards__grid { grid-template-columns: 1fr; gap: 26px; } .rewards__value { font-size: 1.05rem; } }
 
 /* ---------- Who Was First ---------- */
